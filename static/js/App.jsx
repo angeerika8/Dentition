@@ -1,5 +1,6 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Home from "./components/home";
 import LoginPage from "./components/loginPage";
@@ -12,32 +13,27 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* La route racine "/" et "/home" affichent la page Home */}
         <Route path="/" element={<Home />} />
+        <Route path="/home" element={<Home />} />
+        
+        {/* Autres pages */}
         <Route path="/connexion" element={<LoginPage />} />
         <Route path="/inscription" element={<SignupPage />} />
         <Route path="/dashboard" element={<Dashboard />} />
-      </Routes>
-    </BrowserRouter>
-  );
 
-}
-import "../css/output.css";
-
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/connexion" element={<LoginPage />} />
-        <Route path="/inscription" element={<SignupPage />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        {/* Redirection automatique vers home ("/") pour toute autre URL */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const rootElement = document.getElementById("root");
+if (rootElement) {
+  ReactDOM.createRoot(rootElement).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+}
